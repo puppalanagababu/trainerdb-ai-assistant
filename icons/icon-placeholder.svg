@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TrainerDB AI Assistant placeholder icon">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#246bfe"/><stop offset="1" stop-color="#6941c6"/></linearGradient></defs>
+  <rect width="128" height="128" rx="30" fill="url(#g)"/><path fill="#fff" d="M31 34h66v17H73v43H55V51H31z"/>
+</svg>

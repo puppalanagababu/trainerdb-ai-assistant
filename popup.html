@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrainerDB AI Assistant</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <!-- Top Brand Header -->
+      <header class="app-header">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <div>
+            <div class="brand-eyebrow">TRAINERDB AI COMPANION</div>
+            <h1 class="brand-title">AI Assistant</h1>
+          </div>
+        </div>
+        <button id="theme-toggle" class="icon-button" title="Toggle Light/Dark Theme" type="button">
+          <svg id="theme-icon-sun" class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="theme-icon-moon" class="icon hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist" aria-label="Main Navigation">
+        <button class="nav-tab active" data-tab="tab-overview" role="tab" aria-selected="true" type="button">
+          <span>⚡ Insights</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-notes" role="tab" aria-selected="false" type="button">
+          <span>📝 Notes</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-export" role="tab" aria-selected="false" type="button">
+          <span>📦 Tools</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-library" role="tab" aria-selected="false" type="button">
+          <span>🔖 Saved</span>
+        </button>
+      </nav>
+
+      <!-- Page Target Banner -->
+      <div id="page-banner" class="page-banner">
+        <div class="banner-status-dot"></div>
+        <p id="page-title" class="page-title">Detecting page...</p>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="tab-contents">
+        
+        <!-- Tab 1: Overview & Insights -->
+        <section id="tab-overview" class="tab-pane active" role="tabpanel">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-value" id="metric-words">0</span>
+              <span class="metric-label">Words</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value" id="metric-time">0 min</span>
+              <span class="metric-label">Read Time</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value" id="metric-code">0</span>
+              <span class="metric-label">Code Blocks</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value" id="metric-tables">0</span>
+              <span class="metric-label">Tables</span>
+            </div>
+          </div>
+
+          <!-- Key Takeaways Section -->
+          <div class="card section-card">
+            <div class="card-header">
+              <h2 class="card-title">💡 Key Takeaways</h2>
+              <span class="badge badge-accent">AI Summary</span>
+            </div>
+            <div id="takeaways-list" class="takeaways-list">
+              <p class="empty-state">Analyzing content...</p>
+            </div>
+          </div>
+
+          <!-- Page Outline Section -->
+          <div class="card section-card">
+            <div class="card-header">
+              <h2 class="card-title">📌 Page Outline</h2>
+              <span class="badge">Navigation</span>
+            </div>
+            <div id="outline-list" class="outline-list">
+              <p class="empty-state">No headings detected on this page.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Private Notes -->
+        <section id="tab-notes" class="tab-pane" role="tabpanel">
+          <div class="card section-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">📝 Page Notes</h2>
+                <p class="card-subtitle">Stored locally for this specific URL.</p>
+              </div>
+              <span id="save-state" class="save-state"></span>
+            </div>
+
+            <!-- Quick Tag Pills -->
+            <div class="tags-container">
+              <span class="tag-label">Insert Tag:</span>
+              <button class="tag-pill" data-tag="#Important" type="button">#Important</button>
+              <button class="tag-pill" data-tag="#FollowUp" type="button">#FollowUp</button>
+              <button class="tag-pill" data-tag="#Question" type="button">#Question</button>
+              <button class="tag-pill" data-tag="#KeyConcept" type="button">#KeyConcept</button>
+            </div>
+
+            <textarea id="notes-input" class="notes-textarea" rows="6" placeholder="Write reminders, code snippets, or key takeaways for this page..." disabled></textarea>
+
+            <div class="notes-footer">
+              <span id="char-count" class="char-count">0 chars</span>
+              <button id="save-notes-btn" class="button primary" type="button" disabled>Save Notes</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Exporters & Tools -->
+        <section id="tab-export" class="tab-pane" role="tabpanel">
+          <div class="tools-grid">
+            <div class="card tool-card">
+              <div class="tool-icon">📝</div>
+              <div class="tool-info">
+                <h3>Export Markdown</h3>
+                <p>Download full page content formatted as Clean Markdown (.md).</p>
+              </div>
+              <button id="btn-export-md" class="button secondary" type="button" disabled>Download .md</button>
+            </div>
+
+            <div class="card tool-card">
+              <div class="tool-icon">JSON</div>
+              <div class="tool-info">
+                <h3>Export JSON</h3>
+                <p>Download page metadata, outline, and summary as structured JSON.</p>
+              </div>
+              <button id="btn-export-json" class="button secondary" type="button" disabled>Download .json</button>
+            </div>
+
+            <div class="card tool-card">
+              <div class="tool-icon">📋</div>
+              <div class="tool-info">
+                <h3>Copy Page Text</h3>
+                <p>Copy raw visible text directly to your clipboard.</p>
+              </div>
+              <button id="btn-copy-text" class="button secondary" type="button" disabled>Copy Text</button>
+            </div>
+
+            <div class="card tool-card">
+              <div class="tool-icon">🎯</div>
+              <div class="tool-info">
+                <h3>Toggle Focus Mode</h3>
+                <p>Highlight main article and dim distracting UI elements.</p>
+              </div>
+              <button id="btn-focus-mode" class="button secondary" type="button" disabled>Toggle Focus</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Saved Library -->
+        <section id="tab-library" class="tab-pane" role="tabpanel">
+          <div class="card section-card">
+            <div class="card-header">
+              <h2 class="card-title">🔖 Saved Notes & Bookmarks</h2>
+            </div>
+            
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="library-search" type="search" placeholder="Search saved notes..." />
+            </div>
+
+            <div id="library-list" class="library-list">
+              <p class="empty-state">No saved notes found.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Toast Feedback Popup -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
